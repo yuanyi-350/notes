@@ -80,23 +80,23 @@ $$
 \begin{aligned}
 \mathbb E[(Y-m(X))(m(X)-g(X))] &=\mathbb E\!\left[ \mathbb E[(Y-m(X))(m(X)-g(X))| X] \right]\\ &=\mathbb E\!\left[ (m(X)-g(X))\mathbb E[Y-m(X)| X] \right]=0, \end{aligned}
 $$
-最后一步是因为 \[ \mathbb E[Y-m(X)| X] =\mathbb E[Y| X]-m(X)=0. \] 所以得到
+最后一步是因为 $\mathbb E[Y-m(X)| X] =\mathbb E[Y| X]-m(X)=0.$ 所以得到
 \[
 \mathbb E[(Y-g(X))^2] = \mathbb E[(Y-\mathbb E[Y| X])^2] +\mathbb E[(\mathbb E[Y| X]-g(X))^2].
 \]
- 右侧最后一项非负, 因此最优性成立. 等号成立当且仅当这一项为零, 即 \[ g(X)=\mathbb E[Y| X]\quad\text{a.s.} \]
+ 右侧最后一项非负, 因此最优性成立. 等号成立当且仅当这一项为零, 即 $g(X)=\mathbb E[Y| X]\quad\text{a.s.}$
 
 
 
 **性质4.** 对于 $\phi$ 为凸函数, $\phi(\mathbb{E}[Y | X]) \le \mathbb{E}[\phi(Y) | X]$
 
-**证明.** 记 \[ m=\mathbb E[Y| X]. \]
+**证明.** 记 $m=\mathbb E[Y| X].$
 
-对任意固定的 $a$, 存在一个斜率 $s_a$, 使得 \[ \phi(y)\ge \phi(a)+s_a(y-a),\quad \forall y. \] 代入 $y=Y$,
+对任意固定的 $a$, 存在一个斜率 $s_a$, 使得 $\phi(y)\ge \phi(a)+s_a(y-a),\quad \forall y.$ 代入 $y=Y$,
 $$
 \mathbb E[\phi(Y)| X] \ge \mathbb E[\phi(a)+s_a(Y-a)| X] =\phi(a)+s_a(m-a).
 $$
-凸函数满足 \[ \phi(t)=\sup_{a\in\mathbb Q}\{\phi(a)+s_a(t-a)\}. \] 所以
+凸函数满足 $\phi(t)=\sup_{a\in\mathbb Q}\{\phi(a)+s_a(t-a)\}.$ 所以
 \[
 \mathbb E[\phi(Y)| X] \ge \sup_{a\in\mathbb Q}\{\phi(a)+s_a(m-a)\} =\phi(m) =\phi(\mathbb E[Y| X]).
 \]

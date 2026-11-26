@@ -158,11 +158,11 @@ Note that each space $S_i$, being compact, is closed in $X$. Note also that $X$ 
 
 **Theorem 71.1.** Let $X$ be the wedge of the circles $S_1, \cdots, S_n$; let $p$ be the common point of these circles. Then $\pi_1(X, p)$ is a free group. If $f_i$ is a loop in $S_i$ that represents a generator of $\pi_1\left(S_i, p\right)$, then the loops $f_1, \cdots, f_n$ represent a system of free generators for $\pi_1(X, p)$.
 
-**Remark.** 设 \[ j_i:S_i\hookrightarrow X \] 是第 \(i\) 个圆的包含映射. 它诱导群同态 \[ (j_i)_*:\pi_1(S_i,p)\longrightarrow \pi_1(X,p). \]
+**Remark.** 设 $j_i:S_i\hookrightarrow X$ 是第 \(i\) 个圆的包含映射. 它诱导群同态 $(j_i)_*:\pi_1(S_i,p)\longrightarrow \pi_1(X,p).$
 
 这个定理即 $\pi_1(S_1,p)*\pi_1(S_2,p)*\cdots *\pi_1(S_n,p) \;\xrightarrow{\;\cong\;}\; \pi_1(X,p)$
 
-由于每个圆都有 \[ \pi_1(S_i,p)\cong\mathbb Z, \] 所以 $\pi_1(X,p) \cong \underbrace{\mathbb Z*\mathbb Z*\cdots *\mathbb Z}_{n\text{ 份}} \cong F_n.$
+由于每个圆都有 $\pi_1(S_i,p)\cong\mathbb Z,$ 所以 $\pi_1(X,p) \cong \underbrace{\mathbb Z*\mathbb Z*\cdots *\mathbb Z}_{n\text{ 份}} \cong F_n.$
 
 **Proof.** The result is immediate if $n=1$. We proceed by induction on $n$.
 
@@ -176,29 +176,29 @@ Then $U \cap V=W_1 \cup \cdots \cup W_n$. Each of the spaces $U, V$, and $U \cap
 
 <img src="./figures/image-20260907092047795.png" alt="image-20260907092047795" style="zoom:50%;" />
 
-每个 $W_i$ 都是圆去掉一点, 所以 \[ W_i\cong S^1\setminus\{q_i\}\cong\mathbb R. \] 这是因为开区间和 $\R$ 同胚
+每个 $W_i$ 都是圆去掉一点, 所以 $W_i\cong S^1\setminus\{q_i\}\cong\mathbb R.$ 这是因为开区间和 $\R$ 同胚
 
-- 选择同胚 \[ \varphi_i:W_i\longrightarrow\mathbb R \] 使得 $\varphi_i(p)=0$. 定义 \[ F_i(x,t) = \varphi_i^{-1}\left((1-t)\varphi_i(x)\right). \]
+- 选择同胚 $\varphi_i:W_i\longrightarrow\mathbb R$ 使得 $\varphi_i(p)=0$. 定义 $F_i(x,t) = \varphi_i^{-1}\left((1-t)\varphi_i(x)\right).$
 
-  由于 \[ W_i\cap W_j=\{p\}, \quad i\neq j. \] 并且所有 $F_i$ 都固定 $p$ , 因此可以分片定义 \[ F:(U\cap V)\times I\longrightarrow U\cap V, \] 使得 \[ F|_{W_i\times I}=F_i. \]
+  由于 $W_i\cap W_j=\{p\}, \quad i\neq j.$ 并且所有 $F_i$ 都固定 $p$ , 因此可以分片定义 $F:(U\cap V)\times I\longrightarrow U\cap V,$ 使得 $F|_{W_i\times I}=F_i.$
 
-  因为每个 $S_i$ 都是紧致的, 而 $X$ 是 Hausdorff 空间, 所以 $S_i$ 是 $X$ 的闭子空间. 又因为 \[ W_i=S_i\cap(U\cap V)\] 是 $U\cap V$ 中的闭子空间. 因此 $W_i\times I$ 是 $(U\cap V)\times I$ 中的闭子空间. 由于只有有限多个 $W_i$, pasting lemma 可以使用, 于是 $F$ 连续.
+  因为每个 $S_i$ 都是紧致的, 而 $X$ 是 Hausdorff 空间, 所以 $S_i$ 是 $X$ 的闭子空间. 又因为 $W_i=S_i\cap(U\cap V)$ 是 $U\cap V$ 中的闭子空间. 因此 $W_i\times I$ 是 $(U\cap V)\times I$ 中的闭子空间. 由于只有有限多个 $W_i$, pasting lemma 可以使用, 于是 $F$ 连续.
 
-  因此 \[ U\cap V\simeq\{p\}. \]
+  因此 $U\cap V\simeq\{p\}.$
 
-- 在 \[ U=S_1\cup W_2\cup\cdots\cup W_n \] 中, 把每个 $W_i$, 其中 $i\ge2$, 收缩到 $p$, 同时保持 $S_1$ 不动.
+- 在 $U=S_1\cup W_2\cup\cdots\cup W_n$ 中, 把每个 $W_i$, 其中 $i\ge2$, 收缩到 $p$, 同时保持 $S_1$ 不动.
 
-  使用与上面相同的 pasting lemma 论证, 可以得到 \[ U\simeq S_1. \] 因此 \[ \pi_1(U,p) \cong \pi_1(S_1,p) \cong \mathbb Z, \] 并且 $f_1$ 是它的生成元.
+  使用与上面相同的 pasting lemma 论证, 可以得到 $U\simeq S_1.$ 因此 $\pi_1(U,p) \cong \pi_1(S_1,p) \cong \mathbb Z,$ 并且 $f_1$ 是它的生成元.
 
-- 同样, 在 \[ V=W_1\cup S_2\cup\cdots\cup S_n \] 中, 把 $W_1$ 收缩到 $p$, 同时保持其余圆不动. 于是 \[ V\simeq S_2\vee\cdots\vee S_n. \]
+- 同样, 在 $V=W_1\cup S_2\cup\cdots\cup S_n$ 中, 把 $W_1$ 收缩到 $p$, 同时保持其余圆不动. 于是 $V\simeq S_2\vee\cdots\vee S_n.$
 
-  由归纳假设, \[ \pi_1(V,p)\cong F_{n-1}, \] 并且其自由生成元是 \[ [f_2],\cdots,[f_n]. \]
+  由归纳假设, $\pi_1(V,p)\cong F_{n-1},$ 并且其自由生成元是 $[f_2],\cdots,[f_n].$
 
-得到了最重要的三条信息 : \[ U\simeq S_1, \quad V\simeq S_2\vee\cdots\vee S_n, \quad U\cap V\simeq\{p\}. \]
+得到了最重要的三条信息 : $U\simeq S_1, \quad V\simeq S_2\vee\cdots\vee S_n, \quad U\cap V\simeq\{p\}.$
 
-应用 Seifert–van Kampen 定理以及 \[ \pi_1(U\cap V,p)=\{1\} \] 得到
+应用 Seifert–van Kampen 定理以及 $\pi_1(U\cap V,p)=\{1\}$ 得到
 
-\[ \pi_1(X,p) \cong \pi_1(U,p)*\pi_1(V,p) \cong \mathbb Z*F_{n-1} \cong F_n\] , 所以 \[ [f_1],[f_2],\cdots,[f_n] \] 构成 $\pi_1(X,p)$ 的一组自由生成元.
+$\pi_1(X,p) \cong \pi_1(U,p)*\pi_1(V,p) \cong \mathbb Z*F_{n-1} \cong F_n$ , 所以 $[f_1],[f_2],\cdots,[f_n]$ 构成 $\pi_1(X,p)$ 的一组自由生成元.
 
 
 
@@ -213,9 +213,9 @@ induced by inclusion is surjective, and its kernel is the least normal subgroup 
 
 We sometimes say that the fundamental group of $X$ is obtained from the fundamental group of $A$ by "killing off" the class $k_*[f]$, where $[f]$ generates $\pi_1\left(S^1, p\right)$.
 
-**Remark.** 即包含映射诱导出满射 \[ i_*:\pi_1(A,a)\longrightarrow\pi_1(X,a), \] 并且 \[ \ker i_*= \left<\!\left< \operatorname{im}k_* \right>\!\right>, \] 其中右边表示由粘合闭路生成的最小正规子群.
+**Remark.** 即包含映射诱导出满射 $i_*:\pi_1(A,a)\longrightarrow\pi_1(X,a),$ 并且 $\ker i_*= \left<\!\left< \operatorname{im}k_* \right>\!\right>,$ 其中右边表示由粘合闭路生成的最小正规子群.
 
-因此 \[ \pi_1(X,a) \cong \pi_1(A,a) /  \left<\!\left<\operatorname{im}k_*\right>\!\right>. \]
+因此 $\pi_1(X,a) \cong \pi_1(A,a) /  \left<\!\left<\operatorname{im}k_*\right>\!\right>.$
 
 **Proof.** Step 1. The origin 0 is the center point of $B^2$; let $x_0$ be the point $h(\mathbf{0})$ of $X$. If $U$ is the open set $U=X-x_0$ of $X$, we show that $A$ is a deformation retract of $U$. See Figure 72.1.
 
@@ -229,19 +229,19 @@ We sometimes say that the fundamental group of $X$ is obtained from the fundamen
 
 **Example.** 构造基本群为 $\Z / n \Z$ 的空间.
 
-**Proof.** 先取 \[ A=S^1, \quad \pi_1(A)\cong\mathbb Z. \] 定义粘合映射 \[ \varphi_n:S^1=\partial D^2\longrightarrow S^1, \quad \varphi_n(z)=z^n. \]
+**Proof.** 先取 $A=S^1, \quad \pi_1(A)\cong\mathbb Z.$ 定义粘合映射 $\varphi_n:S^1=\partial D^2\longrightarrow S^1, \quad \varphi_n(z)=z^n.$
 
-沿这个映射粘上一张圆盘 \[ X_n=S^1\cup_{\varphi_n}D^2\] , 可以看成这样的 Quotient Map : $[x] = \begin{cases} \{x\} , & x \in \text{int}(D^2) \\ \{x, x \omega, \cdots, x \omega ^{n -1 } \}, & x \in S^1\end{cases}$
+沿这个映射粘上一张圆盘 $X_n=S^1\cup_{\varphi_n}D^2$ , 可以看成这样的 Quotient Map : $[x] = \begin{cases} \{x\} , & x \in \text{int}(D^2) \\ \{x, x \omega, \cdots, x \omega ^{n -1 } \}, & x \in S^1\end{cases}$
 
 其中 $\omega = e^{2\pi i / n}$ , 下面证明  $\pi_1(X_n) \simeq \Z / n \Z$ :
 
-令 \[ \alpha(t)=e^{2\pi it}, \quad 0\le t\le 1 \] 是 \[ \pi_1(S^1,1)\cong\mathbb Z \] 的生成元. 圆盘边界的生成闭路也可以写成 \[ \gamma(t)=e^{2\pi it}. \]
+令 $\alpha(t)=e^{2\pi it}, \quad 0\le t\le 1$ 是 $\pi_1(S^1,1)\cong\mathbb Z$ 的生成元. 圆盘边界的生成闭路也可以写成 $\gamma(t)=e^{2\pi it}.$
 
-经过粘合映射以后, \[ (\varphi_n\circ\gamma)(t) = \left(e^{2\pi it}\right)^n = e^{2\pi int}. \] 因此 \[ (\varphi_n)_*[\gamma]=[\alpha]^n. \]
+经过粘合映射以后, $(\varphi_n\circ\gamma)(t) = \left(e^{2\pi it}\right)^n = e^{2\pi int}.$ 因此 $(\varphi_n)_*[\gamma]=[\alpha]^n.$
 
-如果把 $\pi_1(S^1)$ 写成加法群 $\mathbb Z$, 那么这就是 \[ (\varphi_n)_*(1)=n. \] 因此 \[ \operatorname{im}(\varphi_n)_*=n\mathbb Z. \]
+如果把 $\pi_1(S^1)$ 写成加法群 $\mathbb Z$, 那么这就是 $(\varphi_n)_*(1)=n.$ 因此 $\operatorname{im}(\varphi_n)_*=n\mathbb Z.$
 
-应用 Theorem 72.1:  \[ \pi_1(X_n)\cong\mathbb Z/n\mathbb Z. \] 用群表示也可以写成 \[ \pi_1(X_n) \cong \left< a| a^n=1\right> \cong \mathbb Z/n\mathbb Z. \]
+应用 Theorem 72.1:  $\pi_1(X_n)\cong\mathbb Z/n\mathbb Z.$ 用群表示也可以写成 $\pi_1(X_n) \cong \left< a| a^n=1\right> \cong \mathbb Z/n\mathbb Z.$
 
 
 
@@ -257,13 +257,13 @@ We sometimes say that the fundamental group of $X$ is obtained from the fundamen
 
 这里必须加上条件
 
-\[ \boxed{n\ge2}. \]
+$\boxed{n\ge2}.$
 
 因为 $\mathbb{RP}^1\cong S^1,$
 
 所以
 
-\[ \pi_1(\mathbb{RP}^1)\cong\mathbb Z, \]
+$\pi_1(\mathbb{RP}^1)\cong\mathbb Z,$
 
 并不是 $\mathbb Z/2\mathbb Z$.
 
@@ -273,53 +273,53 @@ We sometimes say that the fundamental group of $X$ is obtained from the fundamen
 
 你的笔记已经证明了
 
-\[ \mathbb{RP}^2 \cong D^2/(z\sim-z). \]
+$\mathbb{RP}^2 \cong D^2/(z\sim-z).$
 
 而在单位圆周上,
 
-\[ z^2=(-z)^2, \]
+$z^2=(-z)^2,$
 
 所以这正是
 
-\[ X_2=S^1\cup_{\varphi_2}D^2, \qquad \varphi_2(z)=z^2. \]
+$X_2=S^1\cup_{\varphi_2}D^2, \qquad \varphi_2(z)=z^2.$
 
 由上一部分,
 
-\[ \pi_1(\mathbb{RP}^2) \cong \pi_1(X_2) \cong \mathbb Z/2\mathbb Z. \]
+$\pi_1(\mathbb{RP}^2) \cong \pi_1(X_2) \cong \mathbb Z/2\mathbb Z.$
 
 这也可以直观地理解成: $\mathbb{RP}^2$ 是在圆周上粘一张圆盘, 而圆盘边界沿原圆周绕两圈. 因此加入关系
 
-\[ a^2=1. \]
+$a^2=1.$
 
 于是
 
-\[ \pi_1(\mathbb{RP}^2) \cong \left< a| a^2=1\right> \cong \mathbb Z/2\mathbb Z. \]
+$\pi_1(\mathbb{RP}^2) \cong \left< a| a^2=1\right> \cong \mathbb Z/2\mathbb Z.$
 
 ### 从 $\mathbb{RP}^2$ 推广到 $\mathbb{RP}^n$
 
 实射影空间具有逐层的胞腔分解
 
-\[ \mathbb{RP}^0\subset \mathbb{RP}^1\subset \mathbb{RP}^2\subset\cdots, \]
+$\mathbb{RP}^0\subset \mathbb{RP}^1\subset \mathbb{RP}^2\subset\cdots,$
 
 而 $\mathbb{RP}^m$ 是在 $\mathbb{RP}^{m-1}$ 上粘上一张 $m$ 维圆盘得到的:
 
-\[ \mathbb{RP}^m = \mathbb{RP}^{m-1}\cup D^m. \]
+$\mathbb{RP}^m = \mathbb{RP}^{m-1}\cup D^m.$
 
 当 $m\ge3$ 时, 粘上的是维数至少为 $3$ 的胞腔. 它不会改变基本群. 用 van Kampen 来看, 这是因为粘合区域同伦等价于
 
-\[ S^{m-1}, \]
+$S^{m-1},$
 
 而当 $m\ge3$ 时,
 
-\[ \pi_1(S^{m-1})=0. \]
+$\pi_1(S^{m-1})=0.$
 
 所以
 
-\[ \pi_1(\mathbb{RP}^{m-1}) \xrightarrow{\ \cong\ } \pi_1(\mathbb{RP}^m). \]
+$\pi_1(\mathbb{RP}^{m-1}) \xrightarrow{\ \cong\ } \pi_1(\mathbb{RP}^m).$
 
 反复应用得到
 
-\[ \pi_1(\mathbb{RP}^n) \cong \pi_1(\mathbb{RP}^2) \cong \mathbb Z/2\mathbb Z, \qquad n\ge2. \]
+$\pi_1(\mathbb{RP}^n) \cong \pi_1(\mathbb{RP}^2) \cong \mathbb Z/2\mathbb Z, \qquad n\ge2.$
 
 ------
 
@@ -329,25 +329,25 @@ We sometimes say that the fundamental group of $X$ is obtained from the fundamen
 
 按定义,
 
-\[ \mathbb{RP}^n=S^n/(x\sim-x), \]
+$\mathbb{RP}^n=S^n/(x\sim-x),$
 
 所以有二重覆盖映射
 
-\[ p:S^n\longrightarrow\mathbb{RP}^n, \qquad p(x)=[x]. \]
+$p:S^n\longrightarrow\mathbb{RP}^n, \qquad p(x)=[x].$
 
 每个点恰好有两个原像:
 
-\[ p^{-1}([x])=\{x,-x\}. \]
+$p^{-1}([x])=\{x,-x\}.$
 
 当 $n\ge2$ 时, $S^n$ 单连通, 因此这个覆盖是 $\mathbb{RP}^n$ 的万有覆盖.
 
 固定 $x_0\in S^n$. 给定基于 $x_0$ 的闭路 $\alpha$, 将其提升为从 $x_0$ 出发的道路
 
-\[ \widetilde\alpha:I\longrightarrow S^n. \]
+$\widetilde\alpha:I\longrightarrow S^n.$
 
 因为 $\alpha$ 是闭路, 提升的终点必定位于纤维
 
-\[ p^{-1}([x_0])=\{x_0,-x_0\}. \]
+$p^{-1}([x_0])=\{x_0,-x_0\}.$
 
 因此闭路只有两种类型:
 
@@ -362,7 +362,7 @@ We sometimes say that the fundamental group of $X$ is obtained from the fundamen
 
 于是
 
-\[ \boxed{ \pi_1(\mathbb{RP}^n) \cong \{1,a\}, \qquad a^2=1 \cong \mathbb Z/2\mathbb Z } \]
+$\boxed{ \pi_1(\mathbb{RP}^n) \cong \{1,a\}, \qquad a^2=1 \cong \mathbb Z/2\mathbb Z }$
 
 对所有 $n\ge2$ 成立.
 

@@ -67,16 +67,6 @@ export const siteConfig: { title: string; courses: CourseConfig[] } = {
       },
     },
     {
-      id: 'numerical-analysis',
-      title: '数值分析',
-      notesDirectory: 'content/numerical-analysis',
-      routePrefix: 'numerical-',
-      chapters: {
-        '1': '插值与逼近', '2': '数值积分', '3': '非线性方程求解',
-        '4': '快速傅里叶变换', '5': '常微分方程数值解',
-      },
-    },
-    {
       id: 'probability',
       title: '概率论',
       notesDirectory: 'content/probability',
@@ -98,6 +88,30 @@ export const siteConfig: { title: string; courses: CourseConfig[] } = {
         'Section6_CharacteristicFunctions.md': { title: '特征函数' },
         'Section7_LLN.md': { title: '大数定律' },
         'Section8_CLT.md': { title: '中心极限定理' },
+      },
+    },
+    {
+      id: 'numerical-analysis',
+      title: '数值分析',
+      notesDirectory: 'content/numerical-analysis',
+      routePrefix: 'numerical-',
+      chapters: {
+        '1': '插值与逼近', '2': '数值积分', '3': '非线性方程求解',
+        '4': '快速傅里叶变换', '5': '常微分方程数值解',
+      },
+    },
+    {
+      id: 'optimization',
+      title: '最优化',
+      notesDirectory: 'content/optimization',
+      routePrefix: 'optimization-',
+      chapters: {
+        '1': '梯度', '2': '对偶问题', '3': '约束最优化与 KKT 条件',
+      },
+      entries: {
+        'Section1_梯度.md': { title: '梯度' },
+        'Section2_对偶问题.md': { title: '对偶问题' },
+        'Section3_约束最优化_KKT.md': { title: '约束最优化与 KKT 条件' },
       },
     },
     {

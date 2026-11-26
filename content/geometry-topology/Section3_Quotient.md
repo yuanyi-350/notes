@@ -82,9 +82,9 @@ $$
 
 **Example.** 记 $\mathbb{RP}^2\cong S^2/(x\sim -x)$ , 以及 $z \sim \varphi_2(z)=z^2, \quad z \in \partial D^2$ . 则 $X_2 = S^1\cup_{\varphi_2}D^2 \cong \mathbb{RP}^2$
 
-**Proof.** 依定义, \[ X_2 \cong D^2/\left(z\sim -z\text{, 其中 }z\in\partial D^2\right). \]
+**Proof.** 依定义, $X_2 \cong D^2/\left(z\sim -z\text{, 其中 }z\in\partial D^2\right).$
 
-现在只看闭的上半球 \[ H=\{(x,y,z)\in S^2:z\ge 0\}. \] 因此 $\mathbb{RP}^2 \cong H/\left(p\sim -p\text{, 其中 }p\in\partial H\right).$
+现在只看闭的上半球 $H=\{(x,y,z)\in S^2:z\ge 0\}.$ 因此 $\mathbb{RP}^2 \cong H/\left(p\sim -p\text{, 其中 }p\in\partial H\right).$
 
-而闭上半球 $H$ 同胚于闭圆盘 $D^2$, 所以 \[ \mathbb{RP}^2 \cong D^2/\left(z\sim -z\text{, 其中 }z\in\partial D^2\right). \]
+而闭上半球 $H$ 同胚于闭圆盘 $D^2$, 所以 $\mathbb{RP}^2 \cong D^2/\left(z\sim -z\text{, 其中 }z\in\partial D^2\right).$
 

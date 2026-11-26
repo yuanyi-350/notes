@@ -139,13 +139,13 @@ $$
 
 
 
-设从时刻 \(t\) 开始的折扣回报为 r.v.  \[ G_t = \sum\limits_{k=t}^{H-1}\gamma^{k-t}r(s_k,a_k). \]
+设从时刻 \(t\) 开始的折扣回报为 r.v.  $G_t = \sum\limits_{k=t}^{H-1}\gamma^{k-t}r(s_k,a_k).$
 
 那么状态价值函数 \(V^{\pi_{\theta_{\text{old}}}}\) 定义为 $\boxed{V^{\pi_{\theta_{\text{old}}}}(s) = \mathbb E_{\pi_{\theta_{\text{old}}}} \left[ G_t\mid s_t=s \right].}$ 
 
 动作价值函数 \(Q^{\pi_{\theta_{\text{old}}}}\) 定义为 $\boxed{Q^{\pi_{\theta_{\text{old}}}}(s,a) = \mathbb E_{\pi_{\theta_{\text{old}}}} \left[ G_t\mid s_t=s,\ a_t=a \right].}$ 
 
-advantage \[ \boxed{ A^{\pi_{\theta_{\text{old}}}}(s,a) = Q^{\pi_{\theta_{\text{old}}}}(s,a)-V^{\pi_{\theta_{\text{old}}}}(s) } \]
+advantage $\boxed{ A^{\pi_{\theta_{\text{old}}}}(s,a) = Q^{\pi_{\theta_{\text{old}}}}(s,a)-V^{\pi_{\theta_{\text{old}}}}(s) }$
 
 它们也可以用 Bellman 形式表示：
 \[
@@ -213,14 +213,14 @@ To begin constructing the lower bound, we will first prove the following claim: 
 D_{\mathrm{TV}}(P,Q) = \sup_A|P(A)-Q(A)|.
 \]
 
-- 如果是离散分布, 概率质量函数为 \(p(x),q(x)\) , 则 \[ D_{\mathrm{TV}}(P,Q) = \frac12\sum_x |p(x)-q(x)|. \]
-- 如果有概率密度, 则 \[ D_{\mathrm{TV}}(P,Q) = \frac12\int |p(x)-q(x)|\,\mathrm~dx. \]
+- 如果是离散分布, 概率质量函数为 \(p(x),q(x)\) , 则 $D_{\mathrm{TV}}(P,Q) = \frac12\sum_x |p(x)-q(x)|.$
+- 如果有概率密度, 则 $D_{\mathrm{TV}}(P,Q) = \frac12\int |p(x)-q(x)|\,\mathrm~dx.$
 
-因此 \[ D_{\mathrm{TV}}(P,Q) = \frac12\|p-q\|_1. \]
+因此 $D_{\mathrm{TV}}(P,Q) = \frac12\|p-q\|_1.$
 
 
 
-**Def. (Coupling)** 给定两个分布 \(P_X\) 和 \(P_Y\), 一个 coupling 是一个联合分布 \[ \gamma(x,y)=\Pr(X=x,Y=y), \] 满足边缘分布分别是 \(P_X,P_Y\):
+**Def. (Coupling)** 给定两个分布 \(P_X\) 和 \(P_Y\), 一个 coupling 是一个联合分布 $\gamma(x,y)=\Pr(X=x,Y=y),$ 满足边缘分布分别是 \(P_X,P_Y\):
 \[
 \sum_y\gamma(x,y)=P_X(x), \qquad \sum_x\gamma(x,y)=P_Y(y).
 \]
@@ -228,17 +228,17 @@ D_{\mathrm{TV}}(P,Q) = \sup_A|P(A)-Q(A)|.
 
 
 
-**Thm. (Coupling Inequality)** 对于任意 coupling \((X,Y)\), 都有 \[ D_{\mathrm{TV}}(P_X,P_Y) \le \Pr(X\neq Y). \]
+**Thm. (Coupling Inequality)** 对于任意 coupling \((X,Y)\), 都有 $D_{\mathrm{TV}}(P_X,P_Y) \le \Pr(X\neq Y).$
 
 
 
-**Thm. (Coupling lemma)** 如果 \[ D_{\mathrm{TV}}(P,Q)=\delta, \] 则存在一个 coupling \((X,Y)\), 使得 \[ X\sim P,\quad Y\sim Q, \] 并且
+**Thm. (Coupling lemma)** 如果 $D_{\mathrm{TV}}(P,Q)=\delta,$ 则存在一个 coupling \((X,Y)\), 使得 $X\sim P,\quad Y\sim Q,$ 并且
 \[
 P(X\neq Y)=\delta, \qquad P(X=Y)=1-\delta.
 \]
-更一般地, 如果 \(D_{\mathrm{TV}}(P,Q)\le\epsilon\), 就存在 coupling 使 \[ P(X\neq Y)\le\epsilon. \]
+更一般地, 如果 \(D_{\mathrm{TV}}(P,Q)\le\epsilon\), 就存在 coupling 使 $P(X\neq Y)\le\epsilon.$
 
-**Proof.** (1) 以离散情形为例, 定义 \[ r(z)=\min\{p(z),q(z)\}. \]
+**Proof.** (1) 以离散情形为例, 定义 $r(z)=\min\{p(z),q(z)\}.$
 $$
  \begin{aligned}
  \sum_z r(z) &=\sum_z\min\{p(z),q(z)\}
@@ -247,7 +247,7 @@ $$
 $$
 因此可以这样构造 \((X,Y)\) , 先引入随机变量 \(B\sim\operatorname{Bernoulli}(\delta)\).
 
-- 若 \(B=0\), 则按照 \[ P(Z=z| B=0)=\frac{r(z)}{1-\delta} \] 采样 \(Z\), 然后令 \(X=Y=Z\).
+- 若 \(B=0\), 则按照 $P(Z=z| B=0)=\frac{r(z)}{1-\delta}$ 采样 \(Z\), 然后令 \(X=Y=Z\).
 
 - 若 \(B=1\), 则独立地按照
   \[
@@ -267,25 +267,25 @@ P(X = Y | B = 1)
 $$
 因此 $P(X = Y) = 1 - \delta$
 
-(2) 当 \(D_{\mathrm{TV}}(P,Q)\le \epsilon\) 时, 令 \[ \delta=D_{\mathrm{TV}}(P,Q), \] 按照上述构造即可得到 \[ P(X\neq Y)=\delta\le\epsilon. \]
+(2) 当 \(D_{\mathrm{TV}}(P,Q)\le \epsilon\) 时, 令 $\delta=D_{\mathrm{TV}}(P,Q),$ 按照上述构造即可得到 $P(X\neq Y)=\delta\le\epsilon.$
 
 
 
 **Claim.** $\sup_s D_{\mathrm{TV}}\!\left( \pi_{\theta_{\text{old}}}(\cdot| s),\pi_{\theta}(\cdot| s) \right)\le \epsilon \quad\implies\quad D_{\mathrm{TV}}\!\left(p_{\theta_{\text{old}}}^t,p_{\theta}^t\right) \le 1-(1-\epsilon)^t \le t\epsilon .$
 
-**Proof.** 希望构造两个 agent 轨迹分布 : $(S_0,A_0,S_1,\cdots)$ 和 $(S'_0,A'_0,S'_1,\cdots)$ 拥有相同的初始状态: \[ S_0=S'_0\] , 并且 $P(S_t\neq S'_t) \le t\varepsilon$ ,    这样根据 coupling inequation 有 $D_{\mathrm{TV}}(p_{\theta_{\text{old}}}^t,p_{\theta}^t) \le t\epsilon.$
+**Proof.** 希望构造两个 agent 轨迹分布 : $(S_0,A_0,S_1,\cdots)$ 和 $(S'_0,A'_0,S'_1,\cdots)$ 拥有相同的初始状态: $S_0=S'_0$ , 并且 $P(S_t\neq S'_t) \le t\varepsilon$ ,    这样根据 coupling inequation 有 $D_{\mathrm{TV}}(p_{\theta_{\text{old}}}^t,p_{\theta}^t) \le t\epsilon.$
 
 注意 : 这两条轨迹不独立, 可以人为构造相关性.
 
-假设在第 \(k\) 步之前两条轨迹仍然相同, 即 \(S_k=S'_k=s\). 根据 coupling lemma, 可以联合采样 \[ A_k\sim\pi_{\theta_{\text{old}}}(\cdot| s), \quad A'_k\sim\pi_{\theta}(\cdot| s), \] 使得 \[ P(A_k\neq A'_k| S_k=S'_k) \le\epsilon. \]
+假设在第 \(k\) 步之前两条轨迹仍然相同, 即 \(S_k=S'_k=s\). 根据 coupling lemma, 可以联合采样 $A_k\sim\pi_{\theta_{\text{old}}}(\cdot| s), \quad A'_k\sim\pi_{\theta}(\cdot| s),$ 使得 $P(A_k\neq A'_k| S_k=S'_k) \le\epsilon.$
 
-如果 \(A_k=A'_k\) , 从而可以令 \[ S_{k+1}=S'_{k+1}. \]
+如果 \(A_k=A'_k\) , 从而可以令 $S_{k+1}=S'_{k+1}.$
 
 令 \(E_t\) 表示前 \(t\) 次决策都一样. 每一步在尚未分开的条件下, 继续匹配的概率至少是 \(1-\epsilon\), 所以
 \[
 P(E_t) = \prod_{k=0}^{t-1} P(\text{第 }k\text{ 步匹配}|\text{此前都匹配}) \ge (1-\epsilon)^t.
 \]
-所以 \[ P(S_t\neq S'_t) \le \Pr(E_t^c) \le 1-(1-\epsilon)^t \le t\varepsilon \]
+所以 $P(S_t\neq S'_t) \le \Pr(E_t^c) \le 1-(1-\epsilon)^t \le t\varepsilon$
 
 
 
@@ -329,13 +329,13 @@ $$
 
 where $C := \max_t\max_{s_t}|f_t(s_t)|.$ 
 
-假设 \[ |r(s,a)|\leq r_{\max}, \] 而一条轨迹最多有 \(H\) 步。
+假设 $|r(s,a)|\leq r_{\max},$ 而一条轨迹最多有 \(H\) 步。
 \[
 \left| \sum_{k=t}^{H-1}\gamma^{k-t}r_k \right| \leq r_{\max}\sum_{j=0}^{H-t-1}\gamma^j \leq (H-t)r_{\max} \leq Hr_{\max}.
 \]
-因此 \[ |Q^{\pi_{\theta_{\text{old}}}}(s,a)|\leq Hr_{\max} \] 并且 \[ |V^{\pi_{\theta_{\text{old}}}}(s)|\leq Hr_{\max}. \]
+因此 $|Q^{\pi_{\theta_{\text{old}}}}(s,a)|\leq Hr_{\max}$ 并且 $|V^{\pi_{\theta_{\text{old}}}}(s)|\leq Hr_{\max}.$
 
-由 \[ A^{\pi_{\theta_{\text{old}}}}(s,a) = Q^{\pi_{\theta_{\text{old}}}}(s,a)-V^{\pi_{\theta_{\text{old}}}}(s) \] 得到 $|A^{\pi_{\theta_{\text{old}}}}(s,a)| \leq |Q^{\pi_{\theta_{\text{old}}}}(s,a)| + |V^{\pi_{\theta_{\text{old}}}}(s)| \leq 2Hr_{\max}.$ 于是 \[ |f_t(s_t)| \leq 2Hr_{\max}, \] 
+由 $A^{\pi_{\theta_{\text{old}}}}(s,a) = Q^{\pi_{\theta_{\text{old}}}}(s,a)-V^{\pi_{\theta_{\text{old}}}}(s)$ 得到 $|A^{\pi_{\theta_{\text{old}}}}(s,a)| \leq |Q^{\pi_{\theta_{\text{old}}}}(s,a)| + |V^{\pi_{\theta_{\text{old}}}}(s)| \leq 2Hr_{\max}.$ 于是 $|f_t(s_t)| \leq 2Hr_{\max},$ 
 
 从而 $C\leq 2Hr_{\max}=O(Hr_{\max})$ 得到 
 $$
@@ -384,13 +384,13 @@ $$
 $$
 \hat J(\theta) = \frac1N\sum_{n=1}^{N} \underbrace{ \frac{\pi_\theta(a_n\mid s_n)} {\pi_{\theta_{\mathrm{old}}}(a_n\mid s_n)} }_{\text{重要性采样比率}} \underbrace{\hat A_n}_{\text{旧策略的优势估计}}
 $$
-其中 \[ \hat A_n = \hat Q_{\mathrm{old}}(s_n,a_n) - \hat V_{\mathrm{old}}(s_n). \]
+其中 $\hat A_n = \hat Q_{\mathrm{old}}(s_n,a_n) - \hat V_{\mathrm{old}}(s_n).$
 
-平均 KL 记作 \[ \hat D(\theta) = \frac1N\sum\limits_{n=1}^{N} D_{\mathrm{KL}} \bigl( \pi_{\mathrm{old}}(\cdot\mid s_n) \| \pi_\theta(\cdot\mid s_n) \bigr). \] 需要求解
+平均 KL 记作 $\hat D(\theta) = \frac1N\sum\limits_{n=1}^{N} D_{\mathrm{KL}} \bigl( \pi_{\mathrm{old}}(\cdot\mid s_n) \| \pi_\theta(\cdot\mid s_n) \bigr).$ 需要求解
 $$
 \begin{aligned} \underset{\theta}{\operatorname{maximize}}\quad &\hat J(\theta)\\ \text{subject to}\quad &\hat D(\theta)\le\delta. \end{aligned}
 $$
-令 \[ \Delta\theta=\theta-\theta_{\mathrm{old}}. \] 对目标做一阶近似 \[ \hat J(\theta_{\mathrm{old}}+\Delta\theta) \approx \hat J(\theta_{\mathrm{old}}) + g^\top\Delta\theta, \] 其中 $g= \left. \nabla_\theta\hat J(\theta) \right|_{\theta=\theta_{\mathrm{old}}}.$
+令 $\Delta\theta=\theta-\theta_{\mathrm{old}}.$ 对目标做一阶近似 $\hat J(\theta_{\mathrm{old}}+\Delta\theta) \approx \hat J(\theta_{\mathrm{old}}) + g^\top\Delta\theta,$ 其中 $g= \left. \nabla_\theta\hat J(\theta) \right|_{\theta=\theta_{\mathrm{old}}}.$
 
 根据笔记最开始, $\hat D(\theta_{\mathrm{old}}+\Delta\theta) \approx \frac12\Delta\theta^\top F\Delta\theta,$ 其中 $F= \left. \nabla_\theta^2\hat D(\theta) \right|_{\theta=\theta_{\mathrm{old}}}.$ 于是局部问题变成
 $$
@@ -401,9 +401,9 @@ $$
 \end{aligned}
 $$
 
-现在求解这个优化问题, 构造拉格朗日函数 \[ \mathcal L(\Delta\theta,\lambda) = g^\top\Delta\theta - \lambda \left( \frac12\Delta\theta^\top F\Delta\theta-\delta \right). \]
+现在求解这个优化问题, 构造拉格朗日函数 $\mathcal L(\Delta\theta,\lambda) = g^\top\Delta\theta - \lambda \left( \frac12\Delta\theta^\top F\Delta\theta-\delta \right).$
 
-对更新向量求导 \[ g-\lambda F\Delta\theta=0. \] 因此搜索方向为 $x = F^{-1}g$
+对更新向量求导 $g-\lambda F\Delta\theta=0.$ 因此搜索方向为 $x = F^{-1}g$
 
 初始步长在边界 $\frac12\Delta\theta^\top F\Delta\theta = \delta$ 上面, 算出 $\Delta\theta_{\mathrm{full}} = \sqrt{\frac{2\delta}{x^\top Fx}}\,x = \sqrt{ \frac{2\delta}{g^\top F^{-1}g} } F^{-1}g.$
 
@@ -417,11 +417,11 @@ $$
    > 2. 有 critic 网络 $V_\phi$, 但是不用 GAE, 则用 $Q(s_t, a_t) - V_\phi(s_t)$ 作为 advantage.
    > 3. 有 critic 网络 $V_\phi$, 用 GAE, 则用 $r_t + \gamma V_\phi(s_{t + 1}) - V_\phi(s_t)$ 作为 advantage.
 
-2. 构造目标 \[ \hat J(\theta) = \frac1N\sum_n \frac{\pi_\theta(a_n\mid s_n)} {\pi_{\mathrm{old}}(a_n\mid s_n)} \hat A_n. \]
+2. 构造目标 $\hat J(\theta) = \frac1N\sum_n \frac{\pi_\theta(a_n\mid s_n)} {\pi_{\mathrm{old}}(a_n\mid s_n)} \hat A_n.$
 
-   在旧参数处 \[ g= \left.\nabla_\theta\hat J(\theta)\right|_{\theta_{\mathrm{old}}} = \frac1N\sum_n \hat A_n \nabla_\theta\log\pi_{\mathrm{old}}(a_n\mid s_n). \]
+   在旧参数处 $g= \left.\nabla_\theta\hat J(\theta)\right|_{\theta_{\mathrm{old}}} = \frac1N\sum_n \hat A_n \nabla_\theta\log\pi_{\mathrm{old}}(a_n\mid s_n).$
 
-3. 用 CG 近似求解 \[ Fx=g \]. CG 算法不需要显示计算 $F$ , 而是通过 $v \mapsto Fv$ 迭代估计.
+3. 用 CG 近似求解 $Fx=g$. CG 算法不需要显示计算 $F$ , 而是通过 $v \mapsto Fv$ 迭代估计.
    $$
    Fv= \left. \nabla_\theta \left[ \bigl(\nabla_\theta\hat D(\theta)\bigr)^\top v \right] \right|_{\theta=\theta_{\mathrm{old}}}.
    $$
@@ -441,7 +441,7 @@ $$
        return flat_grad(torch.dot(kl_grad, v)).detach()
    ```
 
-4. 再计算 \[ \Delta\theta_{\mathrm{full}} = \sqrt{\frac{2\delta}{x^\top Fx}}\,x \] 作为起点,  线搜索并接受更新。然后把接受的参数作为下一轮旧参数。
+4. 再计算 $\Delta\theta_{\mathrm{full}} = \sqrt{\frac{2\delta}{x^\top Fx}}\,x$ 作为起点,  线搜索并接受更新。然后把接受的参数作为下一轮旧参数。
 
 
 
@@ -475,7 +475,7 @@ where $\alpha$ is a learning rate for $\lambda$. In essence what this procedure 
 $$
 \frac{dq(\lambda)}{d\lambda} = \left. \frac{\partial L(\theta,\lambda)} {\partial\lambda} \right|_{\theta=\theta_\lambda} = \delta-\bar D_{\mathrm{KL}}(\theta_\lambda,\theta_{\text{old}}).
 $$
-因此梯度下降 : \[ \lambda \leftarrow \lambda-\alpha q'(\lambda) = \lambda+\alpha \left( \bar D_{\mathrm{KL}}(\theta,\theta_{\text{old}})-\delta \right). \]
+因此梯度下降 : $\lambda \leftarrow \lambda-\alpha q'(\lambda) = \lambda+\alpha \left( \bar D_{\mathrm{KL}}(\theta,\theta_{\text{old}})-\delta \right).$
 
 
 

@@ -91,7 +91,7 @@ $$
 
 **性质.** 假设矩母函数在 \((-a,a)\) 内有限, 则 $M_X^{(k)}(\lambda)=\mathbb E[X^ke^{\lambda X}], \qquad |\lambda| < a$
 
-**证明.** 因为 \(|\lambda|<a\), 可以选取 \[ |\lambda|<b<c<a. \]
+**证明.** 因为 \(|\lambda|<a\), 可以选取 $|\lambda|<b<c<a.$
 
 - 对 $k$ 归纳, 当 $k = 1$ 时归纳奠基, 由导数定义,
 
@@ -99,17 +99,17 @@ $$
 M_X'(\lambda) =\lim_{h\to0}\frac{M_X(\lambda+h)-M_X(\lambda)}h =\lim_{h\to0} \mathbb E\left[e^{\lambda X}\frac{e^{hX}-1}h\right].
 $$
 
-记 \[ Y_h=e^{\lambda X}\frac{e^{hX}-1}h. \] 显然逐点有 \[ Y_h\longrightarrow Xe^{\lambda X}. \] 只需找一个与 \(h\) 无关的可积控制函数.
+记 $Y_h=e^{\lambda X}\frac{e^{hX}-1}h.$ 显然逐点有 $Y_h\longrightarrow Xe^{\lambda X}.$ 只需找一个与 \(h\) 无关的可积控制函数.
 
-有 \[ |Y_h|\le\frac1{e(c-b)}e^{c|X|}. \] 而 \[ \mathbb E[e^{c|X|}] \le M_X(c)+M_X(-c)<\infty. \]
+有 $|Y_h|\le\frac1{e(c-b)}e^{c|X|}.$ 而 $\mathbb E[e^{c|X|}] \le M_X(c)+M_X(-c)<\infty.$
 
-因此, 控制收敛定理保证 \[ M_X'(\lambda) =\mathbb E\left[\lim_{h\to0}Y_h\right] =\mathbb E[Xe^{\lambda X}]. \]
+因此, 控制收敛定理保证 $M_X'(\lambda) =\mathbb E\left[\lim_{h\to0}Y_h\right] =\mathbb E[Xe^{\lambda X}].$
 
-- $k - 1 \to k$, 若 \[ M_X^{(k-1)}(\lambda)=\mathbb E[X^{k-1}e^{\lambda X}], \] 则对应差商的被积函数是 \[ X^{k-1}e^{\lambda X}\frac{e^{hX}-1}h, \]
+- $k - 1 \to k$, 若 $M_X^{(k-1)}(\lambda)=\mathbb E[X^{k-1}e^{\lambda X}],$ 则对应差商的被积函数是 $X^{k-1}e^{\lambda X}\frac{e^{hX}-1}h,$
 
-它逐点趋于 \(X^ke^{\lambda X}\), 且绝对值满足 \[ \left|X^{k-1}e^{\lambda X}\frac{e^{hX}-1}h\right| \le |X|^ke^{b|X|} \le C_k e^{c|X|}. \] 同样由控制收敛定理即证.
+它逐点趋于 \(X^ke^{\lambda X}\), 且绝对值满足 $\left|X^{k-1}e^{\lambda X}\frac{e^{hX}-1}h\right| \le |X|^ke^{b|X|} \le C_k e^{c|X|}.$ 同样由控制收敛定理即证.
 
-**推论.** 令 \(\lambda=0\), 得到生成矩的公式 \[ M_X^{(k)}(0)=\mathbb E[X^k]. \]
+**推论.** 令 \(\lambda=0\), 得到生成矩的公式 $M_X^{(k)}(0)=\mathbb E[X^k].$
 
 
 

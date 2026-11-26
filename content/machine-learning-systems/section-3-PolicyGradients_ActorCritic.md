@@ -36,13 +36,13 @@ $$
 
 括号中的部分正好是 \(\hat Q_{t+1}\), 因此 $\boxed{\hat Q_t=R_{t+1}+\gamma \hat Q_{t+1}}.$ 这是一条逐条轨迹都成立的代数恒等式.
 
-现在在已知 \(S_t=s\) 的条件下取期望: \[ V^\pi(s) = \mathbb E_\pi[ R_{t+1}+\gamma \hat Q_{t+1} | S_t=s ]. \]
+现在在已知 \(S_t=s\) 的条件下取期望: $V^\pi(s) = \mathbb E_\pi[ R_{t+1}+\gamma \hat Q_{t+1} | S_t=s ].$
 
 假设环境满足 Markov 性: 给定当前状态后, 未来不再依赖更早的历史. 于是下一时刻的预期回报可以用下一状态的价值表示:
 
-\[ \mathbb E_\pi[\hat Q_{t+1}| S_{t+1}=s'] = V^\pi(s'). \]
+$\mathbb E_\pi[\hat Q_{t+1}| S_{t+1}=s'] = V^\pi(s').$
 
-因此得到 Bellman 期望方程: \[ \boxed{ V^\pi(s) = \mathbb E_\pi[ R_{t+1}+\gamma V^\pi(S_{t+1}) | S_t=s ]. } \]
+因此得到 Bellman 期望方程: $\boxed{ V^\pi(s) = \mathbb E_\pi[ R_{t+1}+\gamma V^\pi(S_{t+1}) | S_t=s ]. }$
 
 
 
