@@ -4,7 +4,7 @@ import matter from 'gray-matter'
 import GithubSlugger from 'github-slugger'
 import { siteConfig } from '../site.config'
 import { compileMarkdown } from './markdown'
-import type { ContentItem, ContentSummary, Course, CourseConfig, CourseSummary, HomeData, Note, NoteSummary, PageData, ResourceSummary } from '../src/types'
+import type { ContentItem, ContentSummary, Course, CourseConfig, CourseGroupSummary, CourseSummary, GroupData, HomeData, Note, NoteSummary, PageData, ResourceSummary, SiteConfig } from '../src/types'
 
 export async function walk(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true })
@@ -90,9 +90,27 @@ export async function loadCourse(config: CourseConfig): Promise<Course> {
   return { config, notes, resources, items }
 }
 
+export function validateSiteConfig(config: SiteConfig) {
+  const groups = new Set<string>()
+  for (const group of config.groups) {
+    if (!/^[a-z0-9-]+$/.test(group.id) || groups.has(group.id)) throw new Error(`分组 id 无效或重复：${group.id}`)
+    groups.add(group.id)
+  }
+  const courses = new Set<string>()
+  for (const course of config.courses) {
+    if (courses.has(course.id)) throw new Error(`课程 id 重复：${course.id}`)
+    courses.add(course.id)
+    if (!groups.has(course.group)) throw new Error(`课程 ${course.id} 的分组不存在：${course.group}`)
+  }
+  for (const group of groups) {
+    if (!config.courses.some(course => course.group === group)) throw new Error(`分组没有课程：${group}`)
+  }
+}
+
 export async function loadLibrary(): Promise<Course[]> {
+  validateSiteConfig(siteConfig)
   const courses = await Promise.all(siteConfig.courses.map(loadCourse))
-  const routes = new Set<string>()
+  const routes = new Set(siteConfig.groups.map(group => `group-${group.id}`))
   for (const course of courses) {
     for (const item of course.items) {
       if (!item.slug || item.slug === 'index' || item.slug === '404' || /[/.\\]/.test(item.slug)) throw new Error(`网页地址无效或保留：${item.slug}`)
@@ -111,15 +129,26 @@ export function courseSummaries(library: Course[]): CourseSummary[] {
 }
 
 export function homeData(library: Course[]): HomeData {
-  return { kind: 'home', title: siteConfig.title, courses: courseSummaries(library) }
+  return {
+    kind: 'home', title: siteConfig.title,
+    groups: siteConfig.groups.map(group => {
+      const courses = courseSummaries(library.filter(course => course.config.group === group.id))
+      return { ...group, href: `./group-${group.id}.html`, courseCount: courses.length, courses }
+    }),
+  }
+}
+
+export function groupData(library: Course[], group: CourseGroupSummary): GroupData {
+  return { kind: 'group', title: `${group.title} · ${siteConfig.title}`, group, courses: courseSummaries(library.filter(course => course.config.group === group.id)) }
 }
 
 const noteSummary = ({ slug, title, number, chapter, href }: Note): NoteSummary => ({ kind: 'note', slug, title, number, chapter, href })
 const contentSummary = (item: ContentItem): ContentSummary => item.kind === 'note' ? noteSummary(item) : item
 
 export function pageData(course: Course, item: ContentItem): PageData {
+  const group = siteConfig.groups.find(group => group.id === course.config.group)!
   return {
-    kind: 'content', site: { bookTitle: course.config.title, chapters: course.config.chapters },
+    kind: 'content', site: { bookTitle: course.config.title, chapters: course.config.chapters, group: { ...group, href: `./group-${group.id}.html` } },
     items: course.items.map(contentSummary),
     entry: item.kind === 'note'
       ? { ...noteSummary(item), html: item.html, sourceUrl: item.sourceUrl, resources: course.resources.filter(resource => item.resourceIds.includes(resource.id)) }

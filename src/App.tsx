@@ -90,7 +90,7 @@ export function App({ data }: { data: PageData }) {
     {menuOpen && <div className="menu-backdrop" onClick={() => setMenuOpen(false)} />}
     <aside ref={sidebar} className={`sidebar ${menuOpen ? 'is-open' : ''}`} id="chapter-navigation" aria-label="课程目录">
       <button className="icon-button mobile-close" aria-label="关闭课程目录" onClick={() => setMenuOpen(false)}><Icon name="close" /></button>
-      <a className="all-courses-link" href="./index.html">← 所有课程</a>
+      <a className="all-courses-link" href={site.group.href}>返回{site.group.title}</a>
       <div className="book-heading"><h2>{site.bookTitle}</h2></div>
       <nav className="chapter-list" aria-label="课程内容">
         {groups.map(group => {
@@ -107,7 +107,7 @@ export function App({ data }: { data: PageData }) {
 
     <main className="reading-layout" ref={main} id="main-content">
       <div className="article-column">
-        <nav className="breadcrumbs" aria-label="面包屑"><a href="./index.html">课程</a><Icon name="chevron" size={11} /><a href={items[0].href}>{site.bookTitle}</a><Icon name="chevron" size={11} /><span>{entry.kind === 'note' ? entry.number : chapterTitle(entry.chapter)}</span></nav>
+        <nav className="breadcrumbs" aria-label="面包屑"><a href="./index.html">所有分组</a><Icon name="chevron" size={11} /><a href={site.group.href}>{site.group.title}</a><Icon name="chevron" size={11} /><a href={items[0].href}>{site.bookTitle}</a><Icon name="chevron" size={11} /><span>{entry.kind === 'note' ? entry.number : chapterTitle(entry.chapter)}</span></nav>
         <div className="page-heading">
           <h1>{entry.kind === 'note' && <span className="title-number">{entry.number}</span>}<span className="title-text">{entry.title}</span></h1>
           {entry.kind === 'note' && (entry.sourceUrl || entry.resources.length > 0) && <div className="note-links">

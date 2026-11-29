@@ -265,6 +265,40 @@ $$
 
 2. 构造下一步方向 $d_{k+1}=r_{k+1}+\beta_kd_k$, 根据共轭性算出 $\beta_k= \dfrac{r_{k+1}^Tr_{k+1}}{r_k^Tr_k}$ (具体计算见上面 (*) 式)
 
+```python
+def cg(A, b, tol=1e-10, max_iter=None):
+    """使用 CG 求解 Ax = b，要求 A 为实对称正定矩阵。
+
+    tol: residual 的绝对容差
+    max_iter: 最大迭代次数，默认等于问题维度
+    """
+    b = np.asarray(b, dtype=float)
+    if max_iter is None:
+        max_iter = len(b)
+
+    x = np.zeros_like(b)  # 初始解
+    r = b - A @ x        # residual
+    p = r.copy()         # 初始搜索方向
+    rr = r @ r           # residual 范数的平方
+
+    for _ in range(max_iter):
+        if np.sqrt(rr) <= tol:
+            break
+
+        Ap = A @ p
+        alpha = rr / (p @ Ap)      # 沿搜索方向的步长
+
+        x = x + alpha * p         # 更新解
+        r = r - alpha * Ap        # 更新 residual
+
+        rr_new = r @ r
+        beta = rr_new / rr         # 构造下一个共轭方向的系数
+        p = r + beta * p
+        rr = rr_new
+
+    return x
+```
+
 
 
 
@@ -273,8 +307,6 @@ $$
 
 1. 求解大型线性方程组 \[ Ax=b \] 的迭代方法. (类似梯度下降中, 只在乎方向大概对. 求矩阵逆复杂度 $O(N^3)$ 不可接受, 但是此算法只算 $Av$ 复杂度 $O(N^2)$ 可接受)
 2. 稀疏对称矩阵求解线性方程组(算 $Av$ 复杂度为 $O(m + n) = O(m)$, 其中 $m$ 个非零元)
-
-
 
 
 

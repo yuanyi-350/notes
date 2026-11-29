@@ -9,7 +9,7 @@ import { renderPage } from './render'
 import type { CourseConfig } from '../src/types'
 
 const resource = { id: 'code', title: 'Course Code', url: 'https://github.com/user/repository', chapter: 'rl' }
-const config: CourseConfig = { id: 'test', title: '测试课程', routePrefix: 'test-', chapters: { rl: '强化学习' }, resources: [resource] }
+const config: CourseConfig = { id: 'test', title: '测试课程', group: 'analysis', routePrefix: 'test-', chapters: { rl: '强化学习' }, resources: [resource] }
 
 test('只有网页资源的课程可以生成首页入口与独立页面', async () => {
   const course = await loadCourse(config)

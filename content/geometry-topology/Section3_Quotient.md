@@ -70,11 +70,7 @@ Therefore $p^{-1}(V) \cap A = q^{-1}(V) \cap A = q^{-1}(V)$ is open in $A$
 显式地, 等价类有以下形式:
 
 - 若 $y\in Y\setminus A$, 则其等价类是单点集;
-- 若 $x\in X$, 则
-
-$$
-[x] = \{x\} \cup f^{-1}(x)
-$$
+- 若 $x\in X$, 则 $[x] = \{x\} \cup f^{-1}(x)$
 
 特别地, 如果 $f(a)=f(b)$ , 则传递性给出 $a \sim_f f(a) = f(b) \sim_f b$
 

@@ -1,11 +1,15 @@
 import { readFile, writeFile, cp, mkdir } from 'node:fs/promises'
 import { dirname, relative, resolve } from 'node:path'
-import { homeData, loadLibrary, pageData, walk } from './book'
+import { groupData, homeData, loadLibrary, pageData, walk } from './book'
 import { renderPage } from './render'
 
 const library = await loadLibrary()
 const template = await readFile('dist/index.html', 'utf8')
-await writeFile('dist/index.html', renderPage(template, homeData(library)))
+const home = homeData(library)
+await writeFile('dist/index.html', renderPage(template, home))
+for (const group of home.groups) {
+  await writeFile(`dist/group-${group.id}.html`, renderPage(template, groupData(library, group)))
+}
 for (const course of library) {
   for (const item of course.items) {
     await writeFile(`dist/${item.slug}.html`, renderPage(template, pageData(course, item)))
